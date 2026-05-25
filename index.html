@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartCoach — Présentation</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #1D9E75;
+    --green-dark: #0F6E56;
+    --green-light: #E1F5EE;
+    --green-mid: #2BC88F;
+    --ice: #F0F7FF;
+    --dark: #0D1F1A;
+    --gray: #6B7A72;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 24px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(29,158,117,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(43,200,143,0.1) 0%, transparent 60%);
+  }
+
+  .rink-lines {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image:
+      linear-gradient(90deg, #fff 1px, transparent 1px),
+      linear-gradient(0deg, #fff 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 800px;
+  }
+
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 8px 18px 8px 10px;
+    border-radius: 50px;
+    margin-bottom: 40px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .logo-icon {
+    width: 32px; height: 32px;
+    background: var(--green);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .logo-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.3px;
+  }
+
+  .beta-tag {
+    font-size: 11px;
+    background: var(--green);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+    margin-left: 4px;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(42px, 7vw, 80px);
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 24px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--green-mid);
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+    max-width: 560px;
+    margin: 0 auto 48px;
+    font-weight: 300;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--green);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 2px solid var(--green);
+  }
+  .btn-primary:hover { background: var(--green-dark); border-color: var(--green-dark); transform: translateY(-1px); }
+
+  .btn-ghost {
+    color: rgba(255,255,255,0.7);
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.5); color: white; }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.3);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: fadeUp 1s 0.8s ease both;
+  }
+
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* ── PROBLEM ── */
+  .section {
+    padding: 100px 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.15;
+    color: var(--dark);
+    margin-bottom: 20px;
+  }
+
+  .section-sub {
+    font-size: 18px;
+    color: var(--gray);
+    line-height: 1.6;
+    max-width: 540px;
+    font-weight: 300;
+  }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 60px;
+  }
+
+  .problem-card {
+    background: var(--ice);
+    border-radius: 16px;
+    padding: 32px;
+    border: 1px solid #E8EDF5;
+    transition: transform 0.2s;
+  }
+  .problem-card:hover { transform: translateY(-3px); }
+
+  .problem-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+
+  .problem-card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--dark);
+  }
+
+  .problem-card p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ── SOLUTION ── */
+  .solution-section {
+    background: var(--dark);
+    padding: 100px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .solution-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent);
+  }
+
+  .solution-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .solution-inner .section-title { color: var(--white); }
+  .solution-inner .section-sub { color: rgba(255,255,255,0.5); }
+  .solution-inner .section-label { color: var(--green-mid); }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .feature-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 32px;
+    transition: all 0.2s;
+  }
+  .feature-card:hover {
+    background: rgba(29,158,117,0.08);
+    border-color: rgba(29,158,117,0.3);
+  }
+
+  .feature-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    color: rgba(29,158,117,0.3);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .feature-card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .feature-card p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.65;
+  }
+
+  /* ── DEMO ── */
+  .demo-section {
+    padding: 100px 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .demo-mockup {
+    background: var(--dark);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 60px;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.15);
+  }
+
+  .mockup-bar {
+    background: rgba(255,255,255,0.05);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  .mockup-content {
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .mockup-content { grid-template-columns: 1fr; }
+  }
+
+  .mock-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 6px;
+  }
+
+  .mock-select {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: rgba(255,255,255,0.8);
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    width: 100%;
+  }
+
+  .mock-input {
+    background: rgba(29,158,117,0.1);
+    border: 1px solid rgba(29,158,117,0.3);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--green-mid);
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    width: 100%;
+  }
+
+  .mock-full { grid-column: 1 / -1; }
+
+  .mock-btn {
+    grid-column: 1 / -1;
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .result-preview {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+  }
+
+  .exo-item {
+    background: rgba(255,255,255,0.04);
+    border-left: 3px solid var(--green);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+
+  .exo-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 4px;
+  }
+
+  .exo-meta {
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .tag {
+    display: inline-block;
+    background: rgba(29,158,117,0.2);
+    color: var(--green-mid);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 6px;
+  }
+
+  /* ── VOCABULARY ── */
+  .vocab-section {
+    background: var(--green-light);
+    padding: 80px 24px;
+  }
+
+  .vocab-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .vocab-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px 24px;
+    border: 1px solid rgba(29,158,117,0.15);
+  }
+
+  .vocab-flag { font-size: 24px; margin-bottom: 8px; }
+
+  .vocab-country {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--green-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  .vocab-item {
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .vocab-item::before {
+    content: '→';
+    color: var(--green);
+    font-size: 11px;
+  }
+
+  /* ── ROADMAP ── */
+  .roadmap-section {
+    padding: 100px 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .roadmap-list {
+    margin-top: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .roadmap-item {
+    display: flex;
+    gap: 24px;
+    padding-bottom: 40px;
+    position: relative;
+  }
+
+  .roadmap-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 40px;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--green), transparent);
+  }
+
+  .roadmap-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    border: 2px solid var(--green);
+    background: var(--green-light);
+  }
+
+  .roadmap-dot.done {
+    background: var(--green);
+    color: white;
+  }
+
+  .roadmap-dot.soon {
+    background: white;
+    border-color: #ccc;
+  }
+
+  .roadmap-text h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+
+  .roadmap-text p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  .roadmap-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 8px;
+  }
+
+  .badge-done { background: var(--green-light); color: var(--green-dark); }
+  .badge-soon { background: #FFF3CD; color: #856404; }
+  .badge-later { background: #f3f4f6; color: #9ca3af; }
+
+  /* ── CTA FINAL ── */
+  .final-cta {
+    background: var(--dark);
+    padding: 100px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(29,158,117,0.15) 0%, transparent 70%);
+  }
+
+  .final-cta-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .final-cta h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    color: var(--white);
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  .final-cta p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .quote {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 40px;
+    text-align: left;
+  }
+
+  .quote p {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: rgba(255,255,255,0.8);
+    font-style: italic;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .quote-author {
+    font-size: 13px;
+    color: var(--green-mid);
+    font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 24px;
+    text-align: center;
+    font-size: 13px;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #e5e7eb, transparent);
+    margin: 0 24px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="rink-lines"></div>
+
+  <div class="hero-content">
+    <div class="logo-badge">
+      <div class="logo-icon">
+        <svg width="18" height="18" fill="white" viewBox="0 0 24 24">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <span class="logo-text">SmartCoach</span>
+      <span class="beta-tag">Bêta</span>
+    </div>
+
+    <h1>L'assistant IA des<br>entraîneurs de <em>hockey</em></h1>
+
+    <p class="hero-sub">
+      Créez des séances d'entraînement complètes et structurées en 30 secondes.
+      Adapté au vocabulaire suisse, français et canadien.
+    </p>
+
+    <div class="hero-cta">
+      <a href="#demo" class="btn-primary">Voir la démo</a>
+      <a href="#fonctionnalites" class="btn-ghost">En savoir plus</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    Découvrir
+  </div>
+</section>
+
+<!-- ── PROBLÈME ── -->
+<section class="section">
+  <p class="section-label">Le problème</p>
+  <h2 class="section-title">Ce que vivent les coachs<br>chaque semaine</h2>
+  <p class="section-sub">La préparation des séances prend du temps — souvent plus que l'entraînement lui-même.</p>
+
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="problem-icon">⏱</div>
+      <h3>1 à 2h par séance</h3>
+      <p>Chercher, adapter, structurer les exercices. Du temps précieux qui pourrait être consacré aux joueurs.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">🔁</div>
+      <h3>Les mêmes exercices</h3>
+      <p>On revient toujours aux mêmes exercices connus. Les joueurs s'ennuient, la progression stagne.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">🎯</div>
+      <h3>Difficulté à cibler</h3>
+      <p>Trouver un exercice précis pour un objectif spécifique (2c1, sortie de zone, power play...) prend du temps.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">📱</div>
+      <h3>Outils inadaptés</h3>
+      <p>ChatGPT est trop générique. Les bibliothèques d'exercices classiques manquent de contextualisation.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── SOLUTION ── -->
+<section class="solution-section" id="fonctionnalites">
+  <div class="solution-inner">
+    <p class="section-label">La solution SmartCoach</p>
+    <h2 class="section-title">Une IA spécialisée hockey,<br>pas un outil générique</h2>
+    <p class="section-sub">SmartCoach connaît le hockey. Il parle palet, canne, patinoire — pas ballon et terrain.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-num">01</div>
+        <h3>Génération de séance complète</h3>
+        <p>Décrivez votre objectif, choisissez le niveau et la durée. SmartCoach génère 4 à 6 exercices structurés, avec organisation terrain, déroulement et points de coaching.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">02</div>
+        <h3>Construction exercice par exercice</h3>
+        <p>Construisez votre séance à votre rythme. Générez un exercice à la fois, visualisez le détail, ajoutez-le à votre panier. Réorganisez l'ordre par glisser-déposer.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">03</div>
+        <h3>Vocabulaire adapté par pays</h3>
+        <p>Suisse → puck + canne. France → palet + crosse. Canada → puck + bâton. SmartCoach parle votre langue de hockey, pas celle d'un autre pays.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">04</div>
+        <h3>Catégories officielles</h3>
+        <p>Swiss Ice Hockey (Novizen, Piccolo, Mosquito, Pony, Atom...), FFHG (Poussin, Benjamin, Minime...), Hockey Canada, DEB Allemagne.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">05</div>
+        <h3>Export PDF</h3>
+        <p>Exportez votre séance en PDF formaté, prêt à imprimer et utiliser sur le bord de la patinoire. Propre, lisible, professionnel.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">06</div>
+        <h3>Historique des séances</h3>
+        <p>Toutes vos séances sont sauvegardées. Retrouvez, consultez et réutilisez n'importe quelle séance passée à tout moment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DEMO ── -->
+<section class="demo-section" id="demo">
+  <p class="section-label">Aperçu du produit</p>
+  <h2 class="section-title">Simple comme remplir<br>un formulaire</h2>
+  <p class="section-sub">En moins de 30 secondes, votre séance est prête.</p>
+
+  <div class="demo-mockup">
+    <div class="mockup-bar">
+      <div class="dot" style="background:#E24B4A"></div>
+      <div class="dot" style="background:#EF9F27"></div>
+      <div class="dot" style="background:#639922"></div>
+      <span style="font-size:13px; color:rgba(255,255,255,0.3); margin-left:10px;">SmartCoach — Nouvelle séance</span>
+    </div>
+    <div class="mockup-content">
+      <div>
+        <div class="mock-label">Sport</div>
+        <select class="mock-select">
+          <option>Hockey sur glace</option>
+        </select>
+      </div>
+      <div>
+        <div class="mock-label">Pays / Ligue</div>
+        <select class="mock-select">
+          <option>Suisse (Swiss Ice Hockey)</option>
+        </select>
+      </div>
+      <div>
+        <div class="mock-label">Leistungsstufe</div>
+        <select class="mock-select">
+          <option>Mosquito (U12)</option>
+        </select>
+      </div>
+      <div>
+        <div class="mock-label">Durée</div>
+        <select class="mock-select">
+          <option>75 minutes</option>
+        </select>
+      </div>
+      <div class="mock-full">
+        <div class="mock-label">Objectif de la séance</div>
+        <input class="mock-input" value="Travail du 2 contre 1 en zone offensive" readonly>
+      </div>
+      <button class="mock-btn">
+        ✦ Générer la séance avec l'IA
+      </button>
+      <div class="result-preview">
+        <div style="font-size:11px; color:rgba(255,255,255,0.25); margin-bottom:12px; letter-spacing:1px; text-transform:uppercase;">4 exercices générés en 8 secondes</div>
+        <div class="exo-item">
+          <div class="exo-title">Échauffement patinage libre avec puck</div>
+          <div class="exo-meta"><span class="tag">10 min</span> <span class="tag">Pleine glace</span></div>
+        </div>
+        <div class="exo-item">
+          <div class="exo-title">Triangle de passes sous pression</div>
+          <div class="exo-meta"><span class="tag">15 min</span> <span class="tag">Demi-glace</span></div>
+        </div>
+        <div class="exo-item">
+          <div class="exo-title">2 contre 1 en zone offensive — Décision rapide</div>
+          <div class="exo-meta"><span class="tag">20 min</span> <span class="tag">Zone offensive</span></div>
+        </div>
+        <div class="exo-item">
+          <div class="exo-title">Jeu réduit 3 contre 3 avec transitions</div>
+          <div class="exo-meta"><span class="tag">20 min</span> <span class="tag">Demi-glace</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── VOCABULAIRE ── -->
+<section class="vocab-section">
+  <div class="vocab-inner">
+    <p class="section-label">Adapté à votre hockey</p>
+    <h2 class="section-title">Le bon vocabulaire,<br>selon votre pays</h2>
+
+    <div class="vocab-grid">
+      <div class="vocab-card">
+        <div class="vocab-flag">🇨🇭</div>
+        <div class="vocab-country">Suisse</div>
+        <div class="vocab-item">puck</div>
+        <div class="vocab-item">canne</div>
+        <div class="vocab-item">gardien</div>
+        <div class="vocab-item">Novizen, Piccolo, Mosquito...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-flag">🇫🇷</div>
+        <div class="vocab-country">France</div>
+        <div class="vocab-item">palet</div>
+        <div class="vocab-item">crosse</div>
+        <div class="vocab-item">gardien de but</div>
+        <div class="vocab-item">Poussin, Benjamin, Minime...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-flag">🇨🇦</div>
+        <div class="vocab-country">Canada</div>
+        <div class="vocab-item">puck</div>
+        <div class="vocab-item">stick</div>
+        <div class="vocab-item">goalie</div>
+        <div class="vocab-item">Atom, Pee-Wee, Bantam...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-flag">🇩🇪</div>
+        <div class="vocab-country">Allemagne</div>
+        <div class="vocab-item">Puck</div>
+        <div class="vocab-item">Stock</div>
+        <div class="vocab-item">Torhüter</div>
+        <div class="vocab-item">Schüler, Jugend, Senioren...</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ROADMAP ── -->
+<section class="roadmap-section">
+  <p class="section-label">Où en sommes-nous ?</p>
+  <h2 class="section-title">Ce qui existe,<br>ce qui arrive</h2>
+
+  <div class="roadmap-list">
+    <div class="roadmap-item">
+      <div class="roadmap-dot done">✓</div>
+      <div class="roadmap-text">
+        <h3>Génération IA de séances complètes <span class="roadmap-badge badge-done">Disponible</span></h3>
+        <p>Objectif + niveau + durée → 4 à 6 exercices structurés avec organisation, déroulement, points de coaching et variantes.</p>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-dot done">✓</div>
+      <div class="roadmap-text">
+        <h3>Builder exercice par exercice <span class="roadmap-badge badge-done">Disponible</span></h3>
+        <p>Construisez votre séance un exercice à la fois. Panier interactif, réorganisation par drag & drop, export PDF.</p>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-dot done">✓</div>
+      <div class="roadmap-text">
+        <h3>Vocabulaire adapté par pays <span class="roadmap-badge badge-done">Disponible</span></h3>
+        <p>Suisse, France, Canada, Allemagne — avec les bonnes catégories d'âge et le vocabulaire officiel de chaque ligue.</p>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-dot done">✓</div>
+      <div class="roadmap-text">
+        <h3>Historique & compte utilisateur <span class="roadmap-badge badge-done">Disponible</span></h3>
+        <p>Toutes vos séances sauvegardées, consultables à tout moment. Export PDF intégré.</p>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-dot soon">◎</div>
+      <div class="roadmap-text">
+        <h3>Base d'exercices terrain <span class="roadmap-badge badge-soon">Bientôt</span></h3>
+        <p>Import d'une bibliothèque d'exercices réels validés par des coachs. L'IA s'en inspirera pour des résultats encore plus précis.</p>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-dot soon">◎</div>
+      <div class="roadmap-text">
+        <h3>Partage entre coachs d'un club <span class="roadmap-badge badge-later">V2</span></h3>
+        <p>Bibliothèque partagée, séances collaboratives, espace club avec plusieurs entraîneurs.</p>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-dot soon">◎</div>
+      <div class="roadmap-text">
+        <h3>Éditeur de schémas tactiques <span class="roadmap-badge badge-later">V2</span></h3>
+        <p>Dessinez vos exercices sur une patinoire interactive. Placez joueurs, flèches et zones directement dans l'application.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA FINAL ── -->
+<section class="final-cta">
+  <div class="final-cta-inner">
+    <div class="quote">
+      <p>"SmartCoach n'est pas une IA révolutionnaire. C'est une IA simple, utile, utilisée sur le terrain."</p>
+      <div class="quote-author">— La philosophie SmartCoach</div>
+    </div>
+
+    <h2>Testons ensemble.</h2>
+    <p>Ce produit est en bêta. Votre retour de coach terrain vaut plus que n'importe quelle donnée analytique.</p>
+
+    <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+      <a href="#" class="btn-primary" style="font-size:16px; padding:16px 40px;">Essayer SmartCoach</a>
+    </div>
+
+    <p style="margin-top:24px; font-size:13px; color:rgba(255,255,255,0.25);">Accès bêta gratuit · Aucune carte bancaire requise</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 SmartCoach — Tous droits réservés · L'assistant IA des entraîneurs de hockey sur glace
+</footer>
+
+</body>
+</html>
